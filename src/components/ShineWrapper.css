@@ -1,0 +1,36 @@
+@keyframes shines {
+  0% {
+    transform: rotate(var(--shine-angle, -6deg)) translateX(var(--shine-start-x, 26rem));
+  }
+  100% {
+    transform: rotate(var(--shine-angle, -6deg)) translateX(var(--shine-end-x, -26rem));
+  }
+}
+
+.shine-container {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+}
+
+.shines-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--shine-width, 6rem);
+  height: var(--container-height, 400%);
+  z-index: 10;
+  
+  background-image: linear-gradient(
+    to bottom,
+    transparent,
+    var(--shine-color, rgba(255, 255, 255, 0.2)),
+    transparent
+  );
+  
+  filter: blur(var(--shine-blur, 7px));
+
+  animation-name: shines;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
